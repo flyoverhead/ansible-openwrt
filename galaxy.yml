@@ -40,5 +40,7 @@ build_ignore:
   - .venv
   - .vscode
   - .yamllint
+  - CLAUDE.md
   - Taskfile.yml
+  - docs
   - tests
