@@ -4,7 +4,6 @@ OpenWRT `dhcp` configuration
 - configure dnsmasq settings
 - create/delete/configure dhcp pools
 - create/delete/configure static leases
-- create/delete/configure ipsets
 
 ## Role Variables
 
@@ -55,6 +54,8 @@ OpenWRT `dhcp` configuration
 | &emsp;`state` | Static lease status (`present` or `absent`) | `required` | `string` | `present` |
 | &emsp;`ip` | IP address to assign to the host (`IP address` or `ignore`) | `mandatory` | `string` | `192.168.1.11` |
 | &emsp;`mac` | Hardware address of the host | `mandatory` | `string` | `00:11:22:33:44:55` |
+| &emsp;`tag` | Tag assigned to the host | `optional` | `string` | `iot` |
+| &emsp;`dns` | Add static forward and reverse DNS entries for the host | `optional` | `boolean` | `1` |
 
 ## Dependencies
 
@@ -83,7 +84,7 @@ dhcp_common:
 dhcp_pools:
   - id: "lan"
     interface: "lan"
-    state: "state"
+    state: "present"
     dhcpv4: "server"
     limit: "50"
     start: "50"

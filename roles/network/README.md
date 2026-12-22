@@ -20,7 +20,7 @@ OpenWRT `network` configuration
 | &emsp;`stp` | Enable the Spanning Tree Protocol (STP) which prevents network loops | `optional` | `boolean` | `0` |
 | &emsp;`igmp_snooping` | Enable IGMP snooping | `optional` | `boolean` | `0` |
 | &emsp;`ipv6` | Enable IPv6 support | `optional` | `boolean` | `0` |
-| `network_interfaces` | List of [network interfaces](https://openwrt.org/docs/guide-user/base-system/| &emsp;`igmp_snooping` | Enable IGMP snooping | `optional` | `boolean` | `0` |
+| `network_interfaces` | List of [network interfaces](https://openwrt.org/docs/guide-user/base-system/basic-networking) |  | `list of dictionaries` |  |
 | &emsp;`id` | Unique interface ID | `mandatory` | `string` | `guest` |
 | &emsp;`state` | Interface status (`present` or `absent`) | `required` | `string` | `present` |
 | &emsp;`device` | Network device associated with the interface (for newly created interface) | `optional` | `string` | `guest_dev` |
@@ -49,7 +49,7 @@ OpenWRT `network` configuration
 | &emsp;`invert` | Invert the meaning of the match options | `optional` | `boolean` | `0` |
 | &emsp;`priority` | Priority of the IP rule | `optional` | `integer` | `100` |
 | &emsp;`lookup` | Protocol ID to use for the route declared in `/etc/iproute2/rt_tables` | `mandatory` | `string` | `main` |
-| &emsp;`goto` | Rule to jump to specified by its `priority` value | `optional` | `integer` | `99` |
+| &emsp;`goto` | Rule to jump to specified by its `priority` value, as a one-item list | `optional` | `list` | `["99"]` |
 | &emsp;`action` | Routing action (`prohibit`, `unreachable`, `blackhole` or `throw`) | `optional` | `string` | `prohibit` |
 | &emsp;`disabled` | Disable the rule | `optional` | `boolean` | `0` |
 | `network_routes` | List of [network routes](https://openwrt.org/docs/guide-user/network/routing/routes_configuration) |  | (`list of dictionaries`) |  |

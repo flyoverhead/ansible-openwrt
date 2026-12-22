@@ -1,7 +1,7 @@
 # `flyoverhead.openwrt`
 
-[![Version](https://img.shields.io/badge/version-2.0.0-blue)](galaxy.yml)
-[![ansible-core](https://img.shields.io/badge/ansible--core-%E2%89%A52.16-black?logo=ansible&logoColor=white)](https://docs.ansible.com/ansible-core/devel/index.html)
+[![Version](https://img.shields.io/badge/version-2.0.1-blue)](galaxy.yml)
+[![ansible-core](https://img.shields.io/badge/ansible--core-2.16%20%E2%80%93%202.18-black?logo=ansible&logoColor=white)](https://docs.ansible.com/ansible-core/devel/index.html)
 [![License](https://img.shields.io/badge/license-GPL--3.0--only-green)](https://www.gnu.org/licenses/gpl-3.0)
 [![Platform](https://img.shields.io/badge/platform-OpenWrt%2022.03%20%7C%2023.05-00B5E2?logo=openwrt&logoColor=white)](#-supported-os)
 [![Roles](https://img.shields.io/badge/roles-12-orange)](#-roles)
@@ -17,15 +17,18 @@ is out of scope.
 
 ### Requirements
 
-- `ansible-core >=2.16` on the controller
+- `ansible-core` 2.16 to 2.18 on the controller. On 2.19 and newer every task
+  fails, see Gotchas
 
-- Collections: `ansible.utils >=2.5.0` (the `wireguard` role uses `ipmath`)
+- Collections: `ansible.utils >=2.5.0` (the `wireguard` role uses `ipmath`) and
+  `community.general`, which `opkg` resolves through. `requirements.yml` does
+  not list `community.general`, so install it separately
 
 - The [`gekmihesg.openwrt`](https://github.com/gekmihesg/ansible-openwrt) role.
   It supplies the `uci` and `opkg` modules and the action-plugin monkeypatch
   that rewrites `ansible.builtin.*` calls into shell equivalents. Every role
   here depends on it, and it is resolved through `roles_path`, not as a
-  collection.
+  collection. Upstream archived it in February 2026.
 
 - Task `>=3.20`, for the helper targets only
 
@@ -36,12 +39,13 @@ is out of scope.
 Installing the dependencies:
 
 ```bash
-ansible-galaxy collection install -r requirements.yml
+ansible-galaxy collection install -r requirements.yml community.general
 ansible-galaxy role install -r requirements.yml -p .ansible/roles
-pip install -r requirements.txt
+pip install 'ansible-core>=2.16,<2.19'
 ```
 
-Or, equivalently, `task install`.
+`task install` does the same without `community.general` and without the upper
+`ansible-core` bound.
 
 Installing the collection itself:
 
@@ -118,7 +122,8 @@ That configuration:
 | :--- | :--- |
 | OpenWrt 23.05 | Supported |
 | OpenWrt 22.03 | Supported |
-| OpenWrt 24.10 and newer | **Not supported** — see Gotchas |
+| OpenWrt 24.10 | Not tested; still uses `opkg` |
+| OpenWrt 25.12 and newer | **Not supported** — see Gotchas |
 
 Tested on:
 
@@ -151,9 +156,15 @@ Tested on:
   device that has no Python and every task fails. See
   [gekmihesg/ansible-openwrt](https://github.com/gekmihesg/ansible-openwrt#ansible-role-openwrt).
 
-- **OpenWrt 24.10 replaced `opkg` with `apk`.** Every role installs packages
+- **`ansible-core` 2.19 and newer do not work.** `gekmihesg.openwrt` patches an
+  internal Ansible method that returns two values instead of four from 2.19 on,
+  so every task fails with `not enough values to unpack`. The role is archived
+  and points to
+  [`community.openwrt`](https://github.com/ansible-collections/community.openwrt).
+
+- **OpenWrt 25.12 replaced `opkg` with `apk`.** Every role installs packages
   through `opkg`, and `gekmihesg.openwrt` ships no `apk` wrapper, so package
-  installation fails on 24.10 and newer. The UCI configuration tasks themselves
+  installation fails on 25.12 and newer. The UCI configuration tasks themselves
   are unaffected.
 
 - **`extroot` repartitions and reboots.** With `extroot_enabled: true` and no
@@ -189,9 +200,10 @@ task lint        # pre-commit over the whole collection
 task build       # build the collection tarball
 ```
 
-There is no VM harness: OpenWrt roles need real hardware, so `provision` runs
-against whatever `tests/inventory.yml` points at. The playbook reboots every
-device when it finishes.
+CI runs yamllint, ansible-lint and a collection build. It does not run the
+roles: `provision` is the only end-to-end run, and it goes against whatever
+`tests/inventory.yml` points at. The playbook reboots every device when it
+finishes.
 
 ## 📄 License
 
@@ -213,7 +225,7 @@ fLy0v3rH34d
 - [LED configuration](https://openwrt.org/docs/guide-user/base-system/led_configuration)
 - ~~[Prometheus node-exporter](https://www.cloudrocket.at/posts/monitor-openwrt-nodes-with-prometheus/)~~
 - ~~[Policy-Based Routing](https://docs.openwrt.melmac.net/pbr/)~~
-- [`apk` support for OpenWrt 24.10](https://openwrt.org/docs/guide-user/additional-software/opkg_to_apk)
+- [`apk` support for OpenWrt 25.12](https://openwrt.org/docs/guide-user/additional-software/opkg_to_apk)
 - [Upgrade firmware](https://openwrt.org/docs/guide-user/installation/sysupgrade.cli)
 - ~~[Wireguard](https://openwrt.org/docs/guide-user/services/vpn/wireguard/start)~~
 - [Xray VPN](https://openwrt.org/packages/pkgdata/xray-core)
