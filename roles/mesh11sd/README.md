@@ -1,4 +1,4 @@
-# `flyoverhead.openwrt.mesh`
+# `flyoverhead.openwrt.mesh11sd`
 
 OpenWRT `mesh` configuration
 - create and configure mesh network
@@ -10,7 +10,7 @@ OpenWRT `mesh` configuration
 | `mesh11sd_enabled` | Enable mesh configuration | `required` | `boolean` | `false` |
 | `mesh11sd_ath10k_ct_fix` | Enable [ath10k-ct drivers fix](https://openwrt.org/docs/guide-user/network/wifi/mesh/80211s#wireless_hardware_support) | `optional` | `boolean` | `false` |
 | `mesh11sd_non_mesh_pkgs` | List of non-mesh wpad packages installed by default | `required` | `list` | `["wpad-mini", "wpad-basic", "wpad-basic-wolfssl", "wpad-basic-openssl", "wpad-basic-mbedtls"]` |
-| `mesh_pkgs` | List of mesh wpad packages to be installed | `required` | `list` | `["wpad-mesh-wolfssl", "mesh11sd"]` |
+| `mesh11sd_pkgs` | List of mesh wpad packages to be installed | `required` | `list` | `["wpad-mesh-wolfssl", "mesh11sd"]` |
 | `mesh11sd_interfaces` | List of [wireless interfaces](https://openwrt.org/docs/guide-user/network/wifi/mesh/80211s#the_wireless_uci_config_file) to be configured as mesh nodes |  | `list of dictionaries` |  |
 | &emsp;`id` | Unique interface ID | `mandatory` | `string` | `mesh` |
 | &emsp;`name` | Unique interface name | `mandatory` | `string` | `mesh` |
@@ -22,7 +22,7 @@ OpenWRT `mesh` configuration
 | &emsp;`mesh_id` | ID of the mesh network (as defined in IEEE 802.11s) to join wireless interface to | `required` | `string` | `example_mesh_id` |
 | &emsp;`encryption` | Wireless encryption method | `required` | `string` | `sae` |
 | &emsp;`key` | Passphrase for pre-shared key | `required` | `string` | `password` |
-| `mesh_settings` | List of [mesh parameters and options](https://openwrt.org/docs/guide-user/network/wifi/mesh/80211s#mesh11sd_-_setting_parameters_and_options) |  | `list of dictionaries` |  |
+| `mesh11sd_settings` | Dictionary of [mesh parameters and options](https://openwrt.org/docs/guide-user/network/wifi/mesh/80211s#mesh11sd_-_setting_parameters_and_options) |  | `dictionary` |  |
 | &emsp;`mesh_fwding` | Forward packets to peer mesh nodes | `required` | `boolean` | `1` |
 | &emsp;`mesh_rssi_threshold` | Minimum received signal strength from a peer meshnode for a connection to be established | `optional` | `integer` | `-80` |
 | &emsp;`mesh_gate_announcements` | Enable gate announcements | `optional` | `boolean` | `1` |
@@ -40,7 +40,7 @@ OpenWRT `mesh` configuration
 ```yaml
 - hosts: openwrt
   roles:
-      - role: flyoverhead.openwrt.mesh
+      - role: flyoverhead.openwrt.mesh11sd
 ```
 
 ## Example Vars

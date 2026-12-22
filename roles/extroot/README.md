@@ -9,7 +9,12 @@ OpenWRT `extroot` configuration
 | :--- | :--- | :--- | :--- | :--- |
 | `extroot_enabled` | Enable extroot configuration | `required` | `boolean` | `false` |
 | `extroot_pkgs` | List of packages required for extroot configuration | `required` | `list` | `["kmod-usb-core", "kmod-usb-storage", "kmod-usb2", "kmod-usb3", "block-mount", "kmod-fs-ext4", "e2fsprogs", "parted"]` |
-| `extroot_device` | External USB device name | `required` | `string` | `sda` |
+| `extroot_device` | External USB device name. **The whole disk is erased** | `required` | `string` | `sda` |
+| `extroot_hotplug_extras_url` | Hotplug helper script, downloaded and executed on the device | `required` | `string` | OpenWrt wiki, see [defaults/main.yml](defaults/main.yml) |
+| `extroot_opkg_extras_url` | Opkg helper script, downloaded and executed on the device | `required` | `string` | OpenWrt wiki, see [defaults/main.yml](defaults/main.yml) |
+
+`extroot_configure` in the defaults is internal: the role sets it when extroot is
+enabled and not configured yet.
 
 ## Dependencies
 

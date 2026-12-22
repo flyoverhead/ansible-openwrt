@@ -22,7 +22,7 @@ OpenWRT `wireguard` configuration
 | &emsp;`name` | Unique peer name | `mandatory` | `string` | `Wireguard peer` |
 | &emsp;`state` | Peer status (`present` or `absent`) | `required` | `string` | `present` |
 | &emsp;`public_key` | Peer public key | `mandatory` | `string` | `example_public_key` |
-| &emsp;`preshared_key` | Peer preshared key | `required` | `list` | `example_preshared_key` |
+| &emsp;`preshared_key` | Peer preshared key | `required` | `string` | `example_preshared_key` |
 | &emsp;`endpoint_host` | Wireguard server (endpoint) public IP address | `required` | `string` | `192.168.2.1` |
 | &emsp;`endpoint_port` | Wireguard server (endpoint) listening port | `required` | `integer` | `51820` |
 | &emsp;`route_allowed_ips` | Create routes for allowed IPs | `optional` | `boolean` | `0` |
@@ -50,11 +50,11 @@ OpenWRT `wireguard` configuration
 
 ```yaml
 wireguard_interfaces:
-  - name: "wg0"
+  - id: "wg0"
     state: "present"
     proto: "wireguard"
     addresses: "192.168.2.1/32"
-    port: "51820"
+    listen_port: "51820"
     peers: ["mobile_peer", "desktop_peer"]
 ```
 
@@ -76,7 +76,7 @@ wireguard_peers:
     endpoint_host: "192.168.2.1"
     endpoint_port: "51820"
     route_allowed_ips: "0"
-    persistent_keepalive: 25""
+    persistent_keepalive: "25"
     allowed_ips: ["0.0.0.0/0"]
     wireguard_interface_name: "wg1"
 ```

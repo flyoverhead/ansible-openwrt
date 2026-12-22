@@ -49,7 +49,7 @@ OpenWRT `B.A.T.M.A.N.` configuration
 | &emsp;`mode` | Wireless interface operation mode | `required` | `string` | `mesh` |
 | &emsp;`disabled` | Disable wireless network | `required` | `boolean` | `0` |
 | &emsp;`mesh_id` | ID of the mesh network to join wireless interface to | `optional` | `string` | `example_mesh_id` |
-| &emsp;`mesh_fwding` | Switch off 802.11s forwarding/routing cause it's handled by batman-adv at each node | `required` | `boolean` | `0` |
+| &emsp;`mesh_fwding` | Switch off 802.11s forwarding/routing cause it's handled by batman-adv at each node. **Not applied yet**: the `wireless` role ignores this key, so set it on the device | `optional` | `boolean` | `0` |
 | &emsp;`encryption` | Wireless encryption method | `required` | `string` | `psk2+ccmp` |
 | &emsp;`key` | Passphrase for pre-shared key | `required` | `string` | `password` |
 
